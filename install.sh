@@ -26,6 +26,11 @@ done
 
 stow --dir "$DOT" --target "$HOME" --no-folding --ignore '\.DS_Store' --restow -v "${PACKAGES[@]}"
 
+# ctx subagents and /ctx-* commands for omp, Claude Code, and Devin (ctx >= 0.2.0).
+if command -v ctx >/dev/null; then
+  ctx agents install --write || echo "ctx agents install failed; upgrade ctx to >= 0.2.0" >&2
+fi
+
 # oh-my-zsh: stock clone; the official installer would overwrite .zshrc
 [[ -d "$HOME/.oh-my-zsh" ]] || git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
 
