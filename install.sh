@@ -61,7 +61,7 @@ if command -v omp >/dev/null; then
     grep -qF " $spec (" <<<"$OMP_PLUGINS" || omp plugin install "$spec"
   done
   # npm/git plugins: "<package name>=<install source>" (source defaults to the name)
-  for spec in cc-safety-net omp-enforce-uv @kryoz/caveman-plugin @estebanforge/pi-ask-codex \
+  for spec in cc-safety-net omp-enforce-uv @kryoz/caveman-plugin @estebanforge/pi-ask-codex chisle \
     omp-agent-sdk-bridge=git:github.com/poog26/omp-agent-sdk-bridge \
     omp-extras=git:github.com/haitheredavid/omp-extras; do
     grep -qF " ${spec%%=*}@" <<<"$OMP_PLUGINS" || omp plugin install "${spec#*=}"
