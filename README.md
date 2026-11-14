@@ -18,7 +18,7 @@ stow -d ~/projects/dotfiles -t ~ --no-folding --adopt claude omp herdr && git -C
 
 ## Linux
 
-`linux/setup.sh` is the Linux counterpart of the Brewfile + `install.sh`, for Ubuntu 24.04. It installs apt packages, plus helix, fzf, gh, bun, terraform and the aws CLI through mise, then runs `install.sh` and clones the oh-my-zsh prompt and line-editing addons. Run it as your user (it uses sudo for apt); it's idempotent. `.zshrc` only defines tool aliases (`tf`, `mux`, `oc`, the app shortcuts…) and the terraform/tmuxinator plugins where their tool is installed, so a machine without one has no dead alias.
+`linux/setup.sh` is the Linux counterpart of the Brewfile + `install.sh`, for Ubuntu 24.04. It installs apt packages, plus helix, fzf, gh, bun, node, terraform and the aws CLI through mise, then runs `install.sh` and clones the oh-my-zsh prompt and line-editing addons. Run it as your user (it uses sudo for apt); it's idempotent. `.zshrc` only defines tool aliases (`tf`, `mux`, `oc`, the app shortcuts…) and the terraform/tmuxinator plugins where their tool is installed, so a machine without one has no dead alias.
 
 `linux/Dockerfile` builds an image with all of it (copies this checkout, uncommitted changes included, to `~/dotfiles`).
 
@@ -26,6 +26,10 @@ stow -d ~/projects/dotfiles -t ~ --no-folding --adopt claude omp herdr && git -C
 docker build -f linux/Dockerfile -t dotfiles . && docker run --rm -it dotfiles
 linux/check.sh   # build + check a login zsh loads cleanly and finds its tools
 ```
+
+## Agent skills
+
+Third-party skills aren't vendored. `agents/.agents/.skill-lock.json` (stowed to `~/.agents/.skill-lock.json`) records each one's GitHub source; `install.sh` runs `npx skills add` for any missing from `~/.agents/skills` (omp, codex, …) or `~/.claude/skills`. Add one with `npx skills add <owner/repo> -g -a codex claude-code -s <name>`, which also updates the lock; commit that. Own skills stay tracked in `claude/.claude/skills`.
 
 ## Theme
 

@@ -126,7 +126,8 @@ Check each, report what you found, and propose fixes rather than editing tracked
 - `claude/.claude/settings.json` hooks call `paseo` only when `PASEO_TERMINAL_ID` is set; no action
   needed unless I use paseo.
 - Claude plugins are not tracked; `install.sh` installs the ones `enabledPlugins` in `settings.json`
-  turns on (the `caveman` and `claude-plugins-official` marketplaces are declared there too). The
+  turns on (`caveman` is declared but disabled; `chisle` is the default). Third-party skills are
+  restored from `agents/.agents/.skill-lock.json` with `npx skills add` (needs node). The
   `*-lsp` plugins need their language server on PATH (see `DEPENDENCIES.md`, Optional).
 
 ## Phase 8 — Verify

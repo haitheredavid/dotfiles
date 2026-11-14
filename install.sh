@@ -31,6 +31,19 @@ if command -v ctx >/dev/null; then
   ctx agents install --write || echo "ctx agents install failed; upgrade ctx to >= 0.2.0" >&2
 fi
 
+# Third-party skills: not vendored; restored from the stowed agents/.agents/.skill-lock.json into
+# ~/.agents/skills (omp, codex, …) and linked into ~/.claude/skills. One `skills add` per source,
+# only for skills missing from either place. `npx skills add <source> -g -a codex claude-code -s <name>` adds one.
+if command -v npx >/dev/null && command -v jq >/dev/null; then
+  while read -r source names; do
+    missing=()
+    for name in $names; do
+      [[ -e "$HOME/.agents/skills/$name" && -e "$HOME/.claude/skills/$name" ]] || missing+=("$name")
+    done
+    if (( ${#missing[@]} )); then npx -y skills add "$source" -g -y -a codex claude-code -s "${missing[@]}" </dev/null; fi
+  done < <(jq -r '.skills | to_entries | group_by(.value.source)[] | "\(.[0].value.source) \(map(.key) | join(" "))"' "$DOT/agents/.agents/.skill-lock.json")
+fi
+
 # oh-my-zsh: stock clone; the official installer would overwrite .zshrc
 [[ -d "$HOME/.oh-my-zsh" ]] || git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
 

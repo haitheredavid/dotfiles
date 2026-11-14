@@ -1,104 +1,77 @@
 {
   "version": 3,
   "skills": {
-    "caveman": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "caveman/SKILL.md",
-      "skillFolderHash": "825e13085d1515fe67881b2123f3bf9b34c26154",
-      "installedAt": "2026-04-12T03:39:19.105Z",
-      "updatedAt": "2026-04-12T03:39:19.105Z"
-    },
     "caveman-commit": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
       "skillPath": "skills/caveman-commit/SKILL.md",
-      "skillFolderHash": "f8d14c8de94e55b43de62b4b3081230248e2f481",
+      "skillFolderHash": "7b600195c1d3cdd277dc608c56384c86afb7ec11",
       "installedAt": "2026-04-12T03:39:19.297Z",
-      "updatedAt": "2026-04-12T03:39:19.297Z"
+      "updatedAt": "2026-11-14T17:17:06.134Z"
     },
     "caveman-compress": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "caveman-compress/SKILL.md",
-      "skillFolderHash": "85fc4f66717ab4f24a5b8d72fab3641b6be37a5f",
+      "skillPath": "skills/caveman-compress/SKILL.md",
+      "skillFolderHash": "ee63a7e76a7f26a3f47b929568035283d89c8964",
       "installedAt": "2026-04-12T03:39:19.483Z",
-      "updatedAt": "2026-04-12T03:39:19.483Z"
-    },
-    "caveman-help": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/caveman-help/SKILL.md",
-      "skillFolderHash": "0456947ac9539b1f8cba536f3b7a19d7a0f4eb91",
-      "installedAt": "2026-04-12T03:39:19.665Z",
-      "updatedAt": "2026-04-12T03:39:19.665Z"
-    },
-    "caveman-review": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/caveman-review/SKILL.md",
-      "skillFolderHash": "2147719da5f81255dbf960d6ce46d5a7ee9d0860",
-      "installedAt": "2026-04-12T03:39:19.856Z",
-      "updatedAt": "2026-04-12T03:39:19.856Z"
+      "updatedAt": "2026-11-14T17:17:06.136Z"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
       "installedAt": "2026-04-12T03:39:23.735Z",
-      "updatedAt": "2026-04-12T03:39:23.735Z"
+      "updatedAt": "2026-11-14T17:17:41.652Z"
     },
     "writing-plans": {
       "source": "obra/superpowers",
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git",
       "skillPath": "skills/writing-plans/SKILL.md",
-      "skillFolderHash": "8fe8e8b6ee9e5cbe53cb172a36f0dc31f9875847",
+      "skillFolderHash": "cc97fa00eb2ccd4f283e34eb2ba06a48e1e679f7",
       "installedAt": "2026-05-29T03:56:28.322Z",
-      "updatedAt": "2026-05-29T03:56:28.322Z"
+      "updatedAt": "2026-11-14T17:17:36.549Z"
     },
     "executing-plans": {
       "source": "obra/superpowers",
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git",
       "skillPath": "skills/executing-plans/SKILL.md",
-      "skillFolderHash": "7c20d2bd7ff7b166ea3064e21b1e5f0455750878",
+      "skillFolderHash": "3a8438d91d9340747ffd985fdbcfe7238d6e1e57",
       "installedAt": "2026-05-29T03:56:30.250Z",
-      "updatedAt": "2026-05-29T03:56:30.250Z"
+      "updatedAt": "2026-11-14T17:17:36.546Z"
     },
     "subagent-driven-development": {
       "source": "obra/superpowers",
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git",
       "skillPath": "skills/subagent-driven-development/SKILL.md",
-      "skillFolderHash": "73b43347c1bdc10f6ab81a5cdb036dd1c8098cc0",
+      "skillFolderHash": "c04a61186680d4cfc6784136d0421cd4abcfb40c",
       "installedAt": "2026-05-29T03:56:32.025Z",
-      "updatedAt": "2026-05-29T03:56:32.025Z"
+      "updatedAt": "2026-11-14T17:17:36.548Z"
     },
     "verification-before-completion": {
       "source": "obra/superpowers",
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git",
       "skillPath": "skills/verification-before-completion/SKILL.md",
-      "skillFolderHash": "ceb2f1f67f4cadb29b32a06e54d3d0be832071f5",
+      "skillFolderHash": "a4cb0b69aaefeab540947a7f1642bdaad810e37a",
       "installedAt": "2026-05-29T03:56:33.885Z",
-      "updatedAt": "2026-05-29T03:56:33.885Z"
+      "updatedAt": "2026-11-14T17:17:36.549Z"
     },
     "planning-with-files": {
-      "source": "othmanadi/planning-with-files",
+      "source": "OthmanAdi/planning-with-files",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/othmanadi/planning-with-files.git",
+      "sourceUrl": "https://github.com/OthmanAdi/planning-with-files.git",
       "skillPath": "skills/planning-with-files/SKILL.md",
-      "skillFolderHash": "08b72ad8c5d5343cb54cfe2faa0b4dcb5f3a13aa",
+      "skillFolderHash": "1692dc56dcc8f0216a123da82a11314b4e55b5f1",
       "installedAt": "2026-05-29T03:56:36.099Z",
-      "updatedAt": "2026-05-29T03:56:36.099Z"
+      "updatedAt": "2026-11-14T17:17:38.726Z"
     },
     "plan-mode": {
       "source": "vercel-labs/open-agents",
@@ -107,7 +80,7 @@
       "skillPath": ".agents/skills/plan-mode/SKILL.md",
       "skillFolderHash": "68f8ca8735b0539b76227428d2ced75233b870e7",
       "installedAt": "2026-05-29T03:56:38.390Z",
-      "updatedAt": "2026-05-29T03:56:38.390Z"
+      "updatedAt": "2026-11-14T17:17:40.567Z"
     },
     "cloud-run-basics": {
       "source": "google/skills",
@@ -116,25 +89,25 @@
       "skillPath": "skills/cloud/cloud-run-basics/SKILL.md",
       "skillFolderHash": "03d252816fc8e4d2444d2574ad53f0522ab744b2",
       "installedAt": "2026-11-07T23:29:30.278Z",
-      "updatedAt": "2026-11-07T23:29:30.278Z"
+      "updatedAt": "2026-11-14T17:17:34.452Z"
     },
     "cloud-sql-basics": {
       "source": "google/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/google/skills.git",
       "skillPath": "skills/cloud/cloud-sql-basics/SKILL.md",
-      "skillFolderHash": "3a8cefbb70599a75a720bc581fd3bcaf9f7bdbc4",
+      "skillFolderHash": "3572f334a85e573fbdac2c2b7c614139a9a8276f",
       "installedAt": "2026-11-07T23:29:30.281Z",
-      "updatedAt": "2026-11-07T23:29:30.281Z"
+      "updatedAt": "2026-11-14T17:17:34.454Z"
     },
     "gcloud": {
       "source": "google/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/google/skills.git",
       "skillPath": "skills/cloud/gcloud/SKILL.md",
-      "skillFolderHash": "058b2f1a90d9fe6b62f35704879f61dbcb122479",
+      "skillFolderHash": "d46ed6bf8d6058ad3f1917ab02738a8f84b34a49",
       "installedAt": "2026-11-07T23:29:30.281Z",
-      "updatedAt": "2026-11-07T23:29:30.281Z"
+      "updatedAt": "2026-11-14T17:17:34.454Z"
     },
     "google-cloud-recipe-auth": {
       "source": "google/skills",
@@ -143,7 +116,7 @@
       "skillPath": "skills/cloud/google-cloud-recipe-auth/SKILL.md",
       "skillFolderHash": "d4d99becf3987748ca6b8221a9e76c724f216b9f",
       "installedAt": "2026-11-07T23:29:30.282Z",
-      "updatedAt": "2026-11-07T23:29:30.282Z"
+      "updatedAt": "2026-11-14T17:17:34.455Z"
     },
     "google-cloud-recipe-onboarding": {
       "source": "google/skills",
@@ -152,7 +125,7 @@
       "skillPath": "skills/cloud/google-cloud-recipe-onboarding/SKILL.md",
       "skillFolderHash": "7734d0c82a97791a3e668dd1c6d33a929052e1cc",
       "installedAt": "2026-11-07T23:29:30.282Z",
-      "updatedAt": "2026-11-07T23:29:30.282Z"
+      "updatedAt": "2026-11-14T17:17:34.456Z"
     },
     "google-cloud-storage-basics": {
       "source": "google/skills",
@@ -161,7 +134,7 @@
       "skillPath": "skills/cloud/google-cloud-storage-basics/SKILL.md",
       "skillFolderHash": "9aae81a6bb00935882f74a871c1d9b59ea29fce7",
       "installedAt": "2026-11-07T23:29:30.283Z",
-      "updatedAt": "2026-11-07T23:29:30.283Z"
+      "updatedAt": "2026-11-14T17:17:34.456Z"
     },
     "google-cloud-waf-cost-optimization": {
       "source": "google/skills",
@@ -170,7 +143,7 @@
       "skillPath": "skills/cloud/google-cloud-waf-cost-optimization/SKILL.md",
       "skillFolderHash": "3b98e5ce36c983a75c29b5bfbd942c99b6a3c25f",
       "installedAt": "2026-11-07T23:29:30.283Z",
-      "updatedAt": "2026-11-07T23:29:30.283Z"
+      "updatedAt": "2026-11-14T17:17:34.457Z"
     },
     "google-cloud-waf-operational-excellence": {
       "source": "google/skills",
@@ -179,7 +152,7 @@
       "skillPath": "skills/cloud/google-cloud-waf-operational-excellence/SKILL.md",
       "skillFolderHash": "7fd3291dbb7e3eed1870def63c3dc6f8473b8565",
       "installedAt": "2026-11-07T23:29:30.284Z",
-      "updatedAt": "2026-11-07T23:29:30.284Z"
+      "updatedAt": "2026-11-14T17:17:34.457Z"
     },
     "google-cloud-waf-performance-optimization": {
       "source": "google/skills",
@@ -188,25 +161,25 @@
       "skillPath": "skills/cloud/google-cloud-waf-performance-optimization/SKILL.md",
       "skillFolderHash": "8e28e9805004f46f5b486126fa127f5d0f90764e",
       "installedAt": "2026-11-07T23:29:30.284Z",
-      "updatedAt": "2026-11-07T23:29:30.284Z"
+      "updatedAt": "2026-11-14T17:17:34.457Z"
     },
     "google-cloud-waf-reliability": {
       "source": "google/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/google/skills.git",
       "skillPath": "skills/cloud/google-cloud-waf-reliability/SKILL.md",
-      "skillFolderHash": "20c153fc5e057546a85b5d0999b98f45325d3757",
+      "skillFolderHash": "dee803fb254b5a6f7f20071acdd701774426bc0e",
       "installedAt": "2026-11-07T23:29:30.285Z",
-      "updatedAt": "2026-11-07T23:29:30.285Z"
+      "updatedAt": "2026-11-14T17:17:34.458Z"
     },
     "google-cloud-waf-security": {
       "source": "google/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/google/skills.git",
       "skillPath": "skills/cloud/google-cloud-waf-security/SKILL.md",
-      "skillFolderHash": "e154a69c8ccd69564af1245d88bc77ac12311b22",
+      "skillFolderHash": "8b3bcdd1c459a07f23d6cb2b24bbe63470ec5a16",
       "installedAt": "2026-11-07T23:29:30.285Z",
-      "updatedAt": "2026-11-07T23:29:30.285Z"
+      "updatedAt": "2026-11-14T17:17:34.458Z"
     },
     "google-cloud-waf-sustainability": {
       "source": "google/skills",
@@ -215,7 +188,7 @@
       "skillPath": "skills/cloud/google-cloud-waf-sustainability/SKILL.md",
       "skillFolderHash": "94571f44c2c3525d9b6e588bf3c9515546f22744",
       "installedAt": "2026-11-07T23:29:30.286Z",
-      "updatedAt": "2026-11-07T23:29:30.286Z"
+      "updatedAt": "2026-11-14T17:17:34.459Z"
     },
     "finding-google-skills": {
       "source": "google/skills",
@@ -224,7 +197,97 @@
       "skillPath": "skills/developers/finding-google-skills/SKILL.md",
       "skillFolderHash": "0431b326490629a972bd9a242dba5334e3be786f",
       "installedAt": "2026-11-07T23:29:30.286Z",
-      "updatedAt": "2026-11-07T23:29:30.286Z"
+      "updatedAt": "2026-11-14T17:17:34.459Z"
+    },
+    "mlflow-onboarding": {
+      "source": "mlflow/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mlflow/skills.git",
+      "skillPath": "mlflow-onboarding/SKILL.md",
+      "skillFolderHash": "7de5efbe0bc8e64be43b21712cf34a63e0b14ca2",
+      "pluginName": "mlflow",
+      "installedAt": "2026-11-14T17:16:23.844Z",
+      "updatedAt": "2026-11-14T17:16:23.844Z"
+    },
+    "mlflow-agent": {
+      "source": "mlflow/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mlflow/skills.git",
+      "skillPath": "mlflow-agent/SKILL.md",
+      "skillFolderHash": "727683a38bf577015d398502043ee20a5adc7cb0",
+      "pluginName": "mlflow",
+      "installedAt": "2026-11-14T17:16:40.234Z",
+      "updatedAt": "2026-11-14T17:16:40.234Z"
+    },
+    "mlflow-agent-improvement": {
+      "source": "mlflow/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mlflow/skills.git",
+      "skillPath": "mlflow-agent-improvement/SKILL.md",
+      "skillFolderHash": "2b60be54e3753e1d8f497efd08b85db52cbda16a",
+      "pluginName": "mlflow",
+      "installedAt": "2026-11-14T17:16:40.235Z",
+      "updatedAt": "2026-11-14T17:16:40.235Z"
+    },
+    "mlflow-docs": {
+      "source": "mlflow/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mlflow/skills.git",
+      "skillPath": "mlflow-docs/SKILL.md",
+      "skillFolderHash": "b2d16e37c5379e1330f58f271e8e62c80bc3d8ea",
+      "pluginName": "mlflow",
+      "installedAt": "2026-11-14T17:16:40.235Z",
+      "updatedAt": "2026-11-14T17:16:40.235Z"
+    },
+    "mlflow-evaluation": {
+      "source": "mlflow/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mlflow/skills.git",
+      "skillPath": "mlflow-evaluation/SKILL.md",
+      "skillFolderHash": "18b7414cf457c656b86e331b3f7cc892b050308c",
+      "pluginName": "mlflow",
+      "installedAt": "2026-11-14T17:16:40.236Z",
+      "updatedAt": "2026-11-14T17:16:40.236Z"
+    },
+    "mlflow-trace-analysis": {
+      "source": "mlflow/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mlflow/skills.git",
+      "skillPath": "mlflow-trace-analysis/SKILL.md",
+      "skillFolderHash": "56890e64c9fd8af9e1ee997536b8ccfd0d5cc121",
+      "pluginName": "mlflow",
+      "installedAt": "2026-11-14T17:16:40.236Z",
+      "updatedAt": "2026-11-14T17:16:40.236Z"
+    },
+    "mlflow-trace-instrumentation": {
+      "source": "mlflow/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mlflow/skills.git",
+      "skillPath": "mlflow-trace-instrumentation/SKILL.md",
+      "skillFolderHash": "47eaf186477d133074bde33fcd6dbb6a5e935c82",
+      "pluginName": "mlflow",
+      "installedAt": "2026-11-14T17:16:40.236Z",
+      "updatedAt": "2026-11-14T17:16:40.236Z"
+    },
+    "mlflow-trace-metrics": {
+      "source": "mlflow/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mlflow/skills.git",
+      "skillPath": "mlflow-trace-metrics/SKILL.md",
+      "skillFolderHash": "559a03b46084dc7e3385238bdf8e17e2307aaf64",
+      "pluginName": "mlflow",
+      "installedAt": "2026-11-14T17:16:40.237Z",
+      "updatedAt": "2026-11-14T17:16:40.237Z"
+    },
+    "mlflow-trace-retrieval": {
+      "source": "mlflow/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mlflow/skills.git",
+      "skillPath": "mlflow-trace-retrieval/SKILL.md",
+      "skillFolderHash": "2d5680619c2d1cc34a73eb25e581fdbfc565aabc",
+      "pluginName": "mlflow",
+      "installedAt": "2026-11-14T17:16:40.237Z",
+      "updatedAt": "2026-11-14T17:16:40.237Z"
     }
   },
   "dismissed": {

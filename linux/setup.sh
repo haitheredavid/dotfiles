@@ -8,8 +8,8 @@ DOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 say() { echo "dotfiles: $*" >&2; }
 [[ "$(id -u)" -ne 0 ]] || { say "run as your user, not root"; exit 1; }
 
-# System packages the shell config uses (Homebrew provides these on the Mac).
-pkgs=(zsh stow tmux zoxide git curl ca-certificates jq ripgrep unzip xz-utils less)
+# System packages the shell config uses (Homebrew provides these on the Mac). libatomic1: mise's node binary links it.
+pkgs=(zsh stow tmux zoxide git curl ca-certificates jq ripgrep unzip xz-utils less libatomic1)
 missing=()
 for p in "${pkgs[@]}"; do
   dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'install ok installed' || missing+=("$p")
@@ -41,7 +41,7 @@ if ! command -v mise >/dev/null; then
   say "installing mise"
   curl -fsSL https://mise.run | MISE_INSTALL_PATH="$HOME/.local/bin/mise" sh >/dev/null
 fi
-MISE_YES=1 mise use -g -q helix@latest fzf@latest gh@latest bun@latest terraform@latest aws-cli@latest >/dev/null
+MISE_YES=1 mise use -g -q helix@latest fzf@latest gh@latest bun@latest node@lts terraform@latest aws-cli@latest >/dev/null
 
 # Stow + oh-my-zsh + herdr/omp/tmux plugins. Idempotent; the plugin steps only run
 # where herdr/omp are installed, so run it every time.
