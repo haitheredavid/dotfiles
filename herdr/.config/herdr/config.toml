@@ -29,6 +29,11 @@ rename_tab = "prefix+'"
 # Close tab on W; free because rename_workspace moved off its default prefix+shift+w.
 close_tab = "prefix+shift+w"
 
+# Closing panes/workspaces goes through the prefix+x popup below (x x = workspace, x w = pane),
+# so a single stray key can't close a workspace. Unbind the one-key defaults (x, shift+d).
+close_pane = ""
+close_workspace = ""
+
 # Workspaces (tmux sessions): direct ctrl+alt chords, no prefix. Ghostty leaves ctrl+alt free.
 # prefix+9/0 (tmux switch-client -p/-n) would collide with switch_tab's prefix+9.
 previous_workspace = "ctrl+alt+p"
@@ -171,6 +176,16 @@ key = "prefix+alt+r"
 type = "plugin_action"
 command = "ohmyzsh.shell.reload-all"
 description = "reload Oh My Zsh in idle panes"
+
+# prefix+x then x closes the workspace, prefix+x then w the focused pane; any other key cancels.
+# herdr has no multi-key bindings, so a popup reads the second key.
+[[keys.command]]
+key = "prefix+x"
+type = "popup"
+command = '''printf ' x  close workspace\n w  close pane\n    other key cancels'; stty -icanon -echo min 1; k=$(dd bs=1 count=1 2>/dev/null); case "$k" in x) "$HERDR_BIN_PATH" workspace close "$HERDR_ACTIVE_WORKSPACE_ID" >/dev/null ;; w) "$HERDR_BIN_PATH" pane close "$HERDR_ACTIVE_PANE_ID" >/dev/null ;; esac'''
+description = "close: x workspace, w pane"
+width = 34
+height = 5
 
 # dark-tundra, matching ~/.tmux.conf and omp. Palette:
 #   iceCave #11171C  glacierBlue #172028  permafrost #1E2A34  coldBorder #2A3A46

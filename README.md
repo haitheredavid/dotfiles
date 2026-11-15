@@ -48,6 +48,6 @@ Default, planning, and review roles use `claude-bridge/claude-opus-5-5` through 
 ## Keys
 
 - tmux / herdr prefix `C-a`; `=` / `-` split, `hjkl` move, `HJKL` resize
-- herdr: `prefix+f` sessionizer, `cmd+k` herdr-bar, `prefix+alt+r` reload omz in idle panes
+- herdr: `prefix+f` sessionizer, `cmd+k` herdr-bar, `prefix+alt+r` reload omz in idle panes, `prefix+x x` close workspace, `prefix+x w` close pane
 - tmux floats: `C-8` note, `C-9` omp, `C-0` shell
 - helix: `space+m` mdview preview, `C-y` yazi
