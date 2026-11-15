@@ -201,8 +201,9 @@ auto_switch = false
 panel_bg = "reset"
 active_row_bg = "#172028"
 selection_bg = "#2A3A46"
-# Soft ember accent: the focused pane frame and highlights.
-accent = "#B87048"
+# emberLight accent: the focused pane frame, highlights, and the copy-mode cursor cell (herdr has
+# no separate copy-cursor colour), brighter than emberOrange so the copy cursor is easy to find.
+accent = "#D4915E"
 surface_dim = "#11171C"
 surface0 = "#1E2A34"
 surface1 = "#2A3A46"
@@ -221,7 +222,7 @@ blue = "#6C9FD6"
 mauve = "#B08FD2"
 
 [ui]
-# Every pane, even a lone one, gets a frame: soft ember (accent) when focused, dimIce otherwise.
+# Every pane, even a lone one, gets a frame: emberLight (accent) when focused, dimIce otherwise.
 # Panes are visually separated by gaps (each has its own frame); agent labels sit on the borders.
 pane_borders = "always"
 pane_outer_borders = true
