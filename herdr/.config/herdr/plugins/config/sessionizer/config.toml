@@ -12,4 +12,4 @@ height = "100%"
 preview_window = "right:50%"
 
 [worktree]
-github_prs = false
+github_prs = true # open PRs (incl. forks) as pr-<n> worktree candidates; needs gh auth
