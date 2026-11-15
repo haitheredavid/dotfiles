@@ -7,6 +7,10 @@ background = #110F0E
 # git/diff readability. These override the theme file's cursor colours.
 cursor-color = #D4915E
 cursor-text = #110F0E
+# Solid block everywhere: shell integration's `cursor` feature would swap to a thin bar at the
+# prompt, which is easy to lose (herdr passes this native cursor through on macOS).
+cursor-style = block
+shell-integration-features = no-cursor
 split-divider-color = #B87048
 # Window chrome follows terminal colors (no longer switching with macOS appearance).
 window-theme = ghostty
