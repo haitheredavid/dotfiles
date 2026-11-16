@@ -53,7 +53,8 @@ _src_addon /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme "$ZSH/custo
 
 # ---------- PATH / tool homes ----------
 # (ZDOTDIR, VOLTA_HOME, cargo, rover are in ~/.zshenv; brew, docker, obsidian in .zprofile; ~/.local/bin above)
-export PATH="$BUN_INSTALL/bin:$PATH"
+export BUN_INSTALL="$HOME/.bun"               # bun's installer appends this to ~/.zshrc; stow replaced that file
+export PATH="$BUN_INSTALL/bin:$PATH"          # `bun install -g` CLIs
 export PNPM_HOME="$HOME/Library/pnpm"
 export PATH="$PNPM_HOME:$PATH"
 export PATH="$VOLTA_HOME/bin:$PATH"          # re-prepend so volta shims beat pnpm's bundled node
