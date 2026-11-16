@@ -11,24 +11,10 @@ Commands inside tables write `|` as `\|` (Markdown escaping); type a plain `|`.
 | tool | used by | install without Homebrew |
 |---|---|---|
 | git, make, cc | clone, source builds | `xcode-select --install` |
-| `~/.local/bin` + `~/.local/bin/env` | every row below; `.zshrc` sources the env file if present | see block below |
+| `~/.local/bin` | every row below; `.zshrc` puts it on `PATH` (before oh-my-zsh) if it exists | `mkdir -p ~/.local/bin && export PATH="$HOME/.local/bin:$PATH"` |
 
-`.zshrc` puts `~/.local/bin` on `PATH` only by sourcing `~/.local/bin/env`. The uv installer writes
-that file only while it also appends to your rc files (including the stowed `~/.zshenv`), so
-install uv with `UV_NO_MODIFY_PATH=1` (row below) and write the env file yourself:
-
-```sh
-mkdir -p ~/.local/bin
-cat > ~/.local/bin/env <<'EOF'
-#!/bin/sh
-# add binaries to PATH if they aren't added yet
-case ":${PATH}:" in
-    *:"$HOME/.local/bin":*) ;;
-    *) export PATH="$HOME/.local/bin:$PATH" ;;
-esac
-EOF
-. ~/.local/bin/env
-```
+Install uv with `UV_NO_MODIFY_PATH=1` (row below) so its installer doesn't append to your rc files
+(including the stowed `~/.zshenv`).
 
 GitHub-release rows use this helper (prints the latest release asset URL matching a regex):
 

@@ -35,11 +35,14 @@ plugins=(
   herdr           # herdr-ohmyzsh: hsplit htab hagent hworktree hreload, slow-command toasts
   alias-finder    # on-demand only: `alias-finder <cmd>` (autoload off, no nag)
 )
+# ~/.local/bin before oh-my-zsh: the no-brew install (DEPENDENCIES.md) puts fzf/tmux there, and the
+# fzf/tmux plugins look them up when they load.
+[[ -d $HOME/.local/bin && :$PATH: != *:$HOME/.local/bin:* ]] && export PATH="$HOME/.local/bin:$PATH"
 # A command (or app path) that runs here. mise-managed tools count via their shims, which
 # work before `mise activate` below. Plugins/aliases for tools a machine lacks (the Linux
 # box has no tmuxinator or Mac apps) would only point at nothing, so they're skipped.
-_has() { (( $+commands[$1] )) || [[ -x $1 || -x $HOME/.local/share/mise/shims/$1 ]]; }
-for _p in terraform tmuxinator; do _has $_p || plugins=(${plugins:#$_p}); done; unset _p
+_has() { (( $+commands[$1] )) || [[ $1 == /* && -x $1 ]] || [[ -x $HOME/.local/share/mise/shims/$1 ]]; }
+for _p in fzf tmux terraform tmuxinator; do _has $_p || plugins=(${plugins:#$_p}); done; unset _p
 source "$ZSH/oh-my-zsh.sh"          # runs compinit once; do not call it again below
 # brew install puts zsh addons under /opt/homebrew/share; the no-brew install clones them into $ZSH/custom
 _src_addon() { local f; for f in "$@"; do [[ -r "$f" ]] && { source "$f"; return; }; done; }
@@ -49,8 +52,7 @@ _src_addon /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme "$ZSH/custo
 [[ ! -f "$ZDOTDIR/.p10k.zsh" ]] || source "$ZDOTDIR/.p10k.zsh"
 
 # ---------- PATH / tool homes ----------
-# (ZDOTDIR, VOLTA_HOME, cargo, rover are in ~/.zshenv; brew, docker, obsidian in .zprofile)
-[[ -r "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"   # uv / ~/.local/bin
+# (ZDOTDIR, VOLTA_HOME, cargo, rover are in ~/.zshenv; brew, docker, obsidian in .zprofile; ~/.local/bin above)
 export PATH="$BUN_INSTALL/bin:$PATH"
 export PNPM_HOME="$HOME/Library/pnpm"
 export PATH="$PNPM_HOME:$PATH"
