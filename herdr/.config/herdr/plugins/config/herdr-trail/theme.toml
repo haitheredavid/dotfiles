@@ -1,4 +1,4 @@
-# herdr-extras.track in dark-tundra, matching Helix (dark_tundra), omp, tmux and herdr's own theme.
+# herdr-trail in dark-tundra, matching Helix (dark_tundra), omp, tmux and herdr's own theme.
 # Palette names as in helix/.config/helix/themes/dark_tundra.toml.
 
 background = "#0B0F12"   # frostBlack: fills mix toward it (Ghostty's transparent bg is near it)

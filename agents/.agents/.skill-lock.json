@@ -1,24 +1,6 @@
 {
   "version": 3,
   "skills": {
-    "caveman-commit": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/caveman-commit/SKILL.md",
-      "skillFolderHash": "7b600195c1d3cdd277dc608c56384c86afb7ec11",
-      "installedAt": "2026-04-12T03:39:19.297Z",
-      "updatedAt": "2026-11-14T17:17:06.134Z"
-    },
-    "caveman-compress": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
-      "skillPath": "skills/caveman-compress/SKILL.md",
-      "skillFolderHash": "ee63a7e76a7f26a3f47b929568035283d89c8964",
-      "installedAt": "2026-04-12T03:39:19.483Z",
-      "updatedAt": "2026-11-14T17:17:06.136Z"
-    },
     "find-skills": {
       "source": "vercel-labs/skills",
       "sourceType": "github",

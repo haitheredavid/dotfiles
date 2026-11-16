@@ -113,10 +113,6 @@ ipy(){
   echo "# Init to win it" > "$dir/__init__.py"
 }
 
-cc-ultra() {
-  claude --prompt "/caveman ultra" "$@"
-}
-
 # omp inside the paseo-env container, so sessions land where the Paseo daemon sees them.
 # Only ~/projects and ~/suffolk are mounted (at identical paths).
 ompc() {

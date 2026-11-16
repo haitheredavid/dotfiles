@@ -55,35 +55,26 @@ if command -v herdr >/dev/null; then
   for spec in herdr-bar=jeffarese/herdr-bar sessionizer=andrewchng/herdr-sessionizer ohmyzsh.shell=robbyrussell/herdr-ohmyzsh; do
     grep -q "^- ${spec%%=*} " <<<"$HERDR_PLUGINS" || herdr plugin install "${spec#*=}" --yes
   done
-  # herdr-extras plugins build with cargo during install; skipped without it.
-  if command -v cargo >/dev/null; then
-    grep -q "^- herdr-extras.track " <<<"$HERDR_PLUGINS" || herdr plugin install haitheredavid/herdr-extras/plugins/track --yes
-  fi
+  # herdr-extras trail: prebuilt release binary (cargo build fallback). Updating is reinstalling with a newer --ref.
+  grep -q "^- herdr-trail " <<<"$HERDR_PLUGINS" || herdr plugin install haitheredavid/herdr-extras/plugins/trail --ref trail-v0.1.1 --yes
 fi
 
 # omp plugins (state lives in ~/.omp/plugins, not stowed). Skips what is already installed.
-# caveman and headroom stay disabled: caveman forces full caveman on every new session; `omp plugin enable` to opt in.
 if command -v omp >/dev/null; then
   OMP_PLUGINS="$(omp plugin list 2>/dev/null || true)"
   OMP_MARKETS="$(omp plugin marketplace list 2>/dev/null || true)"
-  for market in erikh3/omp-marketplace pedropb/pi-extensions; do
+  for market in erikh3/omp-marketplace pedropb/pi-extensions haitheredavid/omp-extras; do
     grep -q "$market" <<<"$OMP_MARKETS" || omp plugin marketplace add "$market"
   done
   for spec in herdr-session-agent-name-sync@erikh3-omp-marketplace \
-    herdr-interactive-tool-block@erikh3-omp-marketplace redmine@pedropb-pi-extensions; do
+    herdr-interactive-tool-block@erikh3-omp-marketplace redmine@pedropb-pi-extensions \
+    pong-shimmer@omp-extras thinking-trail@omp-extras; do
     grep -qF " $spec (" <<<"$OMP_PLUGINS" || omp plugin install "$spec"
   done
   # npm/git plugins: "<package name>=<install source>" (source defaults to the name)
-  for spec in cc-safety-net omp-enforce-uv @kryoz/caveman-plugin @estebanforge/pi-ask-codex chisle \
-    omp-agent-sdk-bridge=git:github.com/poog26/omp-agent-sdk-bridge \
-    omp-extras=git:github.com/haitheredavid/omp-extras; do
+  for spec in cc-safety-net omp-enforce-uv @estebanforge/pi-ask-codex chisle \
+    omp-agent-sdk-bridge=git:github.com/poog26/omp-agent-sdk-bridge; do
     grep -qF " ${spec%%=*}@" <<<"$OMP_PLUGINS" || omp plugin install "${spec#*=}"
-  done
-  # headroom is linked from a local checkout by install-local.sh; disabled here only once present
-  OMP_PLUGINS="$(omp plugin list 2>/dev/null || true)"
-  for off in @kryoz/caveman-plugin omp-headroom; do
-    grep -qF "$off" <<<"$OMP_PLUGINS" || continue
-    grep -qF " $off@" <<<"$OMP_PLUGINS" || omp plugin disable "$off"
   done
 fi
 
