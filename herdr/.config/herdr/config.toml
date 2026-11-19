@@ -80,7 +80,7 @@ description = "scratchpads"
 [[keys.command]]
 key = "prefix+u"
 type = "shell"
-command = '''id=$(/opt/homebrew/bin/herdr worktree list | grep -o '"source_workspace_id":"[^"]*"' | cut -d'"' -f4) && [ -n "$id" ] && /opt/homebrew/bin/herdr workspace focus "$id"'''
+command = '''id=$("$HOME/.local/bin/herdr" worktree list | grep -o '"source_workspace_id":"[^"]*"' | cut -d'"' -f4) && [ -n "$id" ] && "$HOME/.local/bin/herdr" workspace focus "$id"'''
 description = "jump to worktree parent"
 
 # New tab running helix in the workspace's root directory (ctx.herdr-flow).

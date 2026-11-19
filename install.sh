@@ -76,6 +76,9 @@ if command -v omp >/dev/null; then
     omp-agent-sdk-bridge=git:github.com/poog26/omp-agent-sdk-bridge; do
     grep -qF " ${spec%%=*}@" <<<"$OMP_PLUGINS" || omp plugin install "${spec#*=}"
   done
+  # chisle's rules as APPEND_SYSTEM.md: claude-bridge forwards append text but drops chisle's own
+  # prompt block. Native providers get one copy (chisle skips its block when the rules are present).
+  ln -sfn "$HOME/.omp/plugins/node_modules/chisle/skills/chisle/SKILL.md" "$HOME/.omp/agent/APPEND_SYSTEM.md"
 fi
 
 # Claude Code plugins: install what claude/.claude/settings.json enables (the *-lsp ones

@@ -129,6 +129,11 @@ Check each, report what you found, and propose fixes rather than editing tracked
   turns on (`chisle` is the default). Third-party skills are
   restored from `agents/.agents/.skill-lock.json` with `npx skills add` (needs node). The
   `*-lsp` plugins need their language server on PATH (see `DEPENDENCIES.md`, Optional).
+- On the work network Netskope re-signs TLS. `.zshrc` points `NODE_EXTRA_CA_CERTS` at
+  `~/.config/certs/netskope.pem` when it exists; without it omp's native providers (openai-codex,
+  anthropic) and remote MCP servers fail with `SELF_SIGNED_CERT_IN_CHAIN`. Ask me to create it with
+  every cert after the leaf (the proxy sends them out of order, so keep all three):
+  `echo | openssl s_client -connect chatgpt.com:443 -servername chatgpt.com -showcerts 2>/dev/null | awk '/BEGIN CERT/{n++} n>=2' > ~/.config/certs/netskope.pem`
 
 ## Phase 8 — Verify
 

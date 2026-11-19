@@ -84,7 +84,8 @@
     "statusLineOutput": "emberOrange",
     "statusLineCost": "warningGold",
     "statusLineSubagents": "emberOrange",
-    "pythonMode": "#f0c040"
+    "pythonMode": "#f0c040",
+    "btwMode": "mutedIce"
   },
   "export": {
     "pageBg": "#080B0E",

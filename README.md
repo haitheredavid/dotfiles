@@ -41,6 +41,8 @@ Default, planning, and review roles use `claude-bridge/claude-opus-5-5` through 
 
 `omp/.omp/agent/claude-bridge.json` enforces subscription-only billing and disables Extra Usage. Credentials stay in Claude Code, outside dotfiles. Restart OMP after changing model roles; the native `anthropic/…` provider is separate and is not selected by these roles.
 
+The bridge forwards only part of OMP's prompt and drops chisle's ruleset block, so `install.sh` links chisle's `SKILL.md` to `~/.omp/agent/APPEND_SYSTEM.md`, which the bridge does forward. `/chisle off` no longer removes those rules; delete the link instead.
+
 ## Keys
 
 - tmux / herdr prefix `C-a`; `=` / `-` split, `hjkl` move, `HJKL` resize

@@ -85,6 +85,7 @@
     "statusLineCost": "warningGold",
     "statusLineSubagents": "emberOrange",
     "pythonMode": "#f0c040",
+    "btwMode": "mutedIce",
     "assistantMessageText": "iceWhite"
   },
   "export": {

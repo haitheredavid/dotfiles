@@ -8,9 +8,10 @@ accent = "#B87048"       # emberOrange
 error = "#D26B6B"        # errorRed
 fill_alpha = 0.3
 
-# Cold to ember: blue, cyan, successGreen, warningGold, emberLight, emberOrange. Agents spread
-# along it (two agents: blue and ember); HEAT reads cold when idle, ember when working.
-series = ["#6C9FD6", "#5FBFCF", "#5FB487", "#D0B04D", "#D4915E", "#B87048"]
+# Cold to ember: mutedIce, warningGold, emberLight, emberOrange. Agents spread along it; HEAT reads
+# cold when idle, ember when working. Blue and green stay out of the ramp: they're status.done and
+# status.working, and trail rejects status hues within ΔE 20 of any ramp point.
+series = ["#A3B0BF", "#D0B04D", "#D4915E", "#B87048"]
 series_from = 0.0
 heat_blocked = "#D26B6B" # errorRed
 

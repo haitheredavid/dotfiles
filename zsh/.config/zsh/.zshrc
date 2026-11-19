@@ -66,6 +66,8 @@ export PATH="$VOLTA_HOME/bin:$PATH"          # re-prepend so volta shims beat pn
 
 # ---------- env ----------
 export OPENCODE_EXPERIMENTAL_WORKSPACES=true   # opencode git-worktree workspaces
+# Netskope (work network) re-signs TLS; trust its CA in node/bun tools (omp: anthropic, openai-codex)
+[[ -f "$HOME/.config/certs/netskope.pem" ]] && export NODE_EXTRA_CA_CERTS="$HOME/.config/certs/netskope.pem"
 
 #  ---------- aliases ----------
 _has tmuxinator && alias mux='tmuxinator'

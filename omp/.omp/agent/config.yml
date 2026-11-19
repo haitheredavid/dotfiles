@@ -1,13 +1,16 @@
 modelRoles:
-  default: claude-bridge/claude-opus-5-5
+  default: claude-bridge/claude-opus-5-5:medium
   plan: claude-bridge/claude-opus-5-5:high
   review: claude-bridge/claude-opus-5-5:high
 retry:
   fallbackChains:
     claude-bridge/claude-opus-5-5:
-      - openai-codex/gpt-6.1-terra
+      - claude-bridge/claude-sonnet-5-5:medium
+      - openai-codex/gpt-6.2-sol:medium
+    claude-bridge/claude-sonnet-5-5:
+      - openai-codex/gpt-6.2-sol:medium
     anthropic/claude-opus-5-5:
-      - openai-codex/gpt-6.1-terra
+      - openai-codex/gpt-6.2-sol:medium
   rateLimitWalksChain: true
   usageAwareFallback: true
   usageReservePct: 10
