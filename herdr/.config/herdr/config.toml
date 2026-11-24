@@ -29,10 +29,13 @@ rename_tab = "prefix+'"
 # Close tab on W; free because rename_workspace moved off its default prefix+shift+w.
 close_tab = "prefix+shift+w"
 
-# Closing panes/workspaces goes through the prefix+x popup below (x x = workspace, x w = pane),
+# Closing panes/workspaces goes through the prefix+x popup below (x w = workspace, x x = pane),
 # so a single stray key can't close a workspace. Unbind the one-key defaults (x, shift+d).
 close_pane = ""
 close_workspace = ""
+
+# Built-in new_worktree has no branch-name default; the prefix+shift+g command below replaces it.
+new_worktree = ""
 
 # Workspaces (tmux sessions): direct ctrl+alt chords, no prefix. Ghostty leaves ctrl+alt free.
 # prefix+9/0 (tmux switch-client -p/-n) would collide with switch_tab's prefix+9.
@@ -82,6 +85,14 @@ key = "prefix+u"
 type = "shell"
 command = '''id=$("$HOME/.local/bin/herdr" worktree list | grep -o '"source_workspace_id":"[^"]*"' | cut -d'"' -f4) && [ -n "$id" ] && "$HOME/.local/bin/herdr" workspace focus "$id"'''
 description = "jump to worktree parent"
+
+# New worktree with the branch prompt prefilled as wt/ (replaces built-in new_worktree).
+[[keys.command]]
+key = "prefix+shift+g"
+type = "popup"
+command = '''zsh -c 'b=wt/; vared -p "new worktree branch: " b; [[ -n ${b#wt/} ]] || exit 0; "$HERDR_BIN_PATH" worktree create --workspace "$HERDR_ACTIVE_WORKSPACE_ID" --branch "$b" --focus >/dev/null || read -sk "?press any key"' '''
+description = "new worktree (wt/)"
+height = 5
 
 # New tab running helix in the workspace's root directory (ctx.herdr-flow).
 [[keys.command]]
@@ -177,13 +188,13 @@ type = "plugin_action"
 command = "ohmyzsh.shell.reload-all"
 description = "reload Oh My Zsh in idle panes"
 
-# prefix+x then x closes the workspace, prefix+x then w the focused pane; any other key cancels.
+# prefix+x then w closes the workspace, prefix+x then x the focused pane; any other key cancels.
 # herdr has no multi-key bindings, so a popup reads the second key.
 [[keys.command]]
 key = "prefix+x"
 type = "popup"
-command = '''printf ' x  close workspace\n w  close pane\n    other key cancels'; stty -icanon -echo min 1; k=$(dd bs=1 count=1 2>/dev/null); case "$k" in x) "$HERDR_BIN_PATH" workspace close "$HERDR_ACTIVE_WORKSPACE_ID" >/dev/null ;; w) "$HERDR_BIN_PATH" pane close "$HERDR_ACTIVE_PANE_ID" >/dev/null ;; esac'''
-description = "close: x workspace, w pane"
+command = '''printf ' w  close workspace\n x  close pane\n    other key cancels'; stty -icanon -echo min 1; k=$(dd bs=1 count=1 2>/dev/null); case "$k" in w) "$HERDR_BIN_PATH" workspace close "$HERDR_ACTIVE_WORKSPACE_ID" >/dev/null ;; x) "$HERDR_BIN_PATH" pane close "$HERDR_ACTIVE_PANE_ID" >/dev/null ;; esac'''
+description = "close: w workspace, x pane"
 width = 34
 height = 5
 
@@ -254,3 +265,6 @@ delivery = "herdr"
 
 [ui.toast.herdr]
 position = "top-right"
+
+[experimental]
+kitty_graphics = true
