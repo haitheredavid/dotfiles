@@ -9,7 +9,7 @@ say() { echo "dotfiles: $*" >&2; }
 [[ "$(id -u)" -ne 0 ]] || { say "run as your user, not root"; exit 1; }
 
 # System packages the shell config uses (Homebrew provides these on the Mac). libatomic1: mise's node binary links it.
-pkgs=(zsh stow tmux zoxide git curl ca-certificates jq ripgrep unzip xz-utils less libatomic1)
+pkgs=(zsh stow tmux zoxide git direnv curl ca-certificates jq ripgrep unzip xz-utils less libatomic1)
 missing=()
 for p in "${pkgs[@]}"; do
   dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q 'install ok installed' || missing+=("$p")

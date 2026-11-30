@@ -5,7 +5,7 @@
 set -euo pipefail
 
 DOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(zsh tmux helix ghostty herdr omp claude agents markdown)
+PACKAGES=(zsh tmux helix git ghostty herdr omp claude agents markdown)
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d%H%M%S)"
 
 command -v stow >/dev/null || { echo "stow not found: brew install stow" >&2; exit 1; }
@@ -103,6 +103,27 @@ if command -v claude >/dev/null && command -v jq >/dev/null; then
     fi
   done
 fi
+
+# GitHub identity per directory tree: each "<dir> <gh user> [gitconfig]" line of identities.conf and
+# the gitignored identities.local.conf (work trees) gets a direnv .envrc exporting that gh account's
+# GH_TOKEN; the optional gitconfig is includeIf'd for repos under <dir>. Missing dirs are skipped.
+while read -r dir user inc; do
+  [[ -z "$dir" || "$dir" == \#* ]] && continue
+  path="${dir/#\~/$HOME}"
+  [[ -d "$path" ]] || continue
+  envrc="export GH_TOKEN=\"\$(gh auth token -u $user)\""
+  if [[ "$(cat "$path/.envrc" 2>/dev/null)" != "$envrc" ]]; then
+    if [[ -e "$path/.envrc" ]]; then
+      mkdir -p "$BACKUP" && mv "$path/.envrc" "$BACKUP/$(tr / _ <<<"${path#"$HOME"/}").envrc"
+    fi
+    printf '%s\n' "$envrc" >"$path/.envrc"
+  fi
+  if command -v direnv >/dev/null; then direnv allow "$path"; fi
+  key="includeIf.gitdir:${dir%/}/.path"
+  if [[ -n "$inc" ]] && ! git config --global --get-all "$key" | grep -qxF "$inc"; then
+    git config --global --add "$key" "$inc"
+  fi
+done < <(cat "$DOT/identities.conf" "$DOT/identities.local.conf" 2>/dev/null || true)
 
 # tmux plugin manager + the @plugin list in tmux/.tmux.conf (no running server needed)
 [[ -d "$HOME/.tmux/plugins/tpm" ]] || git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"

@@ -31,6 +31,10 @@ linux/check.sh   # build + check a login zsh loads cleanly and finds its tools
 
 Third-party skills aren't vendored. `agents/.agents/.skill-lock.json` (stowed to `~/.agents/.skill-lock.json`) records each one's GitHub source; `install.sh` runs `npx skills add` for any missing from `~/.agents/skills` (omp, codex, …) or `~/.claude/skills`. Add one with `npx skills add <owner/repo> -g -a codex claude-code -s <name>`, which also updates the lock; commit that. Own skills stay tracked in `claude/.claude/skills`.
 
+## GitHub identities
+
+`identities.conf` maps directory trees to a gh account, one `<dir> <gh user> [gitconfig]` per line; work trees go in the gitignored `identities.local.conf` (same format). `install.sh` writes each tree's `.envrc` (`GH_TOKEN` from `gh auth token -u <user>`, so `gh` and HTTPS git use that account under it) and runs `direnv allow`. The optional gitconfig (e.g. `~/.gitconfig-personal`, stowed from `git/`) is added to `~/.gitconfig` as an `includeIf "gitdir:<dir>/"`, so commits there use its name and email; `~/.gitconfig` itself isn't stowed. Every account needs `gh auth login` first. A repo with its own `.envrc` under a mapped tree needs `source_up` to keep the token.
+
 ## Theme
 
 dark-tundra everywhere, accent soft burnt orange `#B87048` (brighter `#D4915E` for cursor, active labels, git status). Transparent backgrounds over ghostty `background-opacity 0.82`.

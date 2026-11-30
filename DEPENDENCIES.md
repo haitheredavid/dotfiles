@@ -42,6 +42,7 @@ jq comes first because `rel` needs it.
 | gh | claude statusline / hooks | `d=$(mktemp -d) && curl -fsSLo "$d/gh.zip" "$(rel cli/cli '_macOS_arm64\.zip$')" && unzip -q "$d/gh.zip" -d "$d" && cp "$d"/gh_*/bin/gh ~/.local/bin/` |
 | yazi | helix `C-y`, `notes` | `d=$(mktemp -d) && curl -fsSLo "$d/yazi.zip" "$(rel sxyazi/yazi '^yazi-aarch64-apple-darwin\.zip$')" && unzip -q "$d/yazi.zip" -d "$d" && cp "$d"/yazi-aarch64-apple-darwin/{yazi,ya} ~/.local/bin/` |
 | just | task runner, `_just` completions | `curl --proto '=https' --tlsv1.2 -sSf https://just.systems/install.sh \| bash -s -- --to ~/.local/bin` |
+| direnv | per-directory `GH_TOKEN` (`identities.conf`) | `curl -fsSLo ~/.local/bin/direnv "$(rel direnv/direnv '\.darwin-arm64$')" && chmod +x ~/.local/bin/direnv` |
 | mise | per-project tool versions / env (`.zshrc`), `_mise` completions | `curl -fsSL https://mise.run \| MISE_INSTALL_PATH=~/.local/bin/mise sh` |
 | tmuxinator | `mux` | `gem install --user-install --no-document tmuxinator && ln -sf "$(ruby -e 'puts Gem.user_dir')/bin/tmuxinator" ~/.local/bin/tmuxinator` (system ruby) |
 | ghostty | terminal | `d=$(mktemp -d) && curl -fsSLo "$d/Ghostty.dmg" "$(curl -fsSL https://ghostty.org/download \| grep -oE 'https://release\.files\.ghostty\.org/[^"]*/Ghostty\.dmg' \| head -1)" && hdiutil attach -nobrowse "$d/Ghostty.dmg" && cp -R /Volumes/Ghostty/Ghostty.app /Applications/ && hdiutil detach /Volumes/Ghostty` (or the DMG from https://ghostty.org/download) |

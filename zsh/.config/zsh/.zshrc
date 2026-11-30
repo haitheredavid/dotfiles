@@ -254,3 +254,6 @@ ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=#A3B0BF'
 # accept just the next word of a suggestion instead of the whole line
 bindkey '^[f' forward-word          # alt-f
 bindkey '^[[1;5C' forward-word      # ctrl-right
+
+# direnv: per-directory .envrc (GH_TOKEN per tree, written by install.sh from identities.conf)
+(( $+commands[direnv] )) && eval "$(direnv hook zsh)"

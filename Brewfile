@@ -14,6 +14,7 @@ brew "fzf"
 brew "uv"
 brew "jq"            # claude statusline / hooks
 brew "gh"            # claude statusline / hooks
+brew "direnv"        # per-directory GH_TOKEN (identities.conf)
 brew "yazi"          # helix C-y, `notes`
 brew "marksman"      # helix markdown LSP
 brew "deno"          # mdview (helix space+m)
