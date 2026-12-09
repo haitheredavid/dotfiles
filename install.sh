@@ -69,12 +69,12 @@ if command -v omp >/dev/null; then
   for spec in herdr-session-agent-name-sync@erikh3-omp-marketplace \
     herdr-interactive-tool-block@erikh3-omp-marketplace redmine@pedropb-pi-extensions \
     pong-shimmer@omp-extras thinking-trail@omp-extras; do
-    grep -qF " $spec (" <<<"$OMP_PLUGINS" || omp plugin install "$spec"
+    grep -qF " $spec (" <<<"$OMP_PLUGINS" || omp plugin install "$spec" || echo "omp plugin $spec failed; skipped" >&2
   done
   # npm/git plugins: "<package name>=<install source>" (source defaults to the name)
   for spec in cc-safety-net omp-enforce-uv @estebanforge/pi-ask-codex chisle \
     omp-agent-sdk-bridge=git:github.com/poog26/omp-agent-sdk-bridge; do
-    grep -qF " ${spec%%=*}@" <<<"$OMP_PLUGINS" || omp plugin install "${spec#*=}"
+    grep -qF " ${spec%%=*}@" <<<"$OMP_PLUGINS" || omp plugin install "${spec#*=}" || echo "omp plugin ${spec#*=} failed; skipped" >&2
   done
   # chisle's rules as APPEND_SYSTEM.md: claude-bridge forwards append text but drops chisle's own
   # prompt block. Native providers get one copy (chisle skips its block when the rules are present).
