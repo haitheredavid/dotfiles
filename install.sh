@@ -63,16 +63,16 @@ fi
 if command -v omp >/dev/null; then
   OMP_PLUGINS="$(omp plugin list 2>/dev/null || true)"
   OMP_MARKETS="$(omp plugin marketplace list 2>/dev/null || true)"
-  for market in erikh3/omp-marketplace pedropb/pi-extensions haitheredavid/omp-extras; do
+  for market in erikh3/omp-marketplace haitheredavid/omp-extras; do
     grep -q "$market" <<<"$OMP_MARKETS" || omp plugin marketplace add "$market"
   done
   for spec in herdr-session-agent-name-sync@erikh3-omp-marketplace \
-    herdr-interactive-tool-block@erikh3-omp-marketplace redmine@pedropb-pi-extensions \
-    pong-shimmer@omp-extras thinking-trail@omp-extras; do
+    herdr-interactive-tool-block@erikh3-omp-marketplace \
+    thinking-trail@omp-extras; do
     grep -qF " $spec (" <<<"$OMP_PLUGINS" || omp plugin install "$spec" || echo "omp plugin $spec failed; skipped" >&2
   done
   # npm/git plugins: "<package name>=<install source>" (source defaults to the name)
-  for spec in cc-safety-net omp-enforce-uv @estebanforge/pi-ask-codex chisle \
+  for spec in cc-safety-net omp-enforce-uv chisle \
     omp-agent-sdk-bridge=git:github.com/poog26/omp-agent-sdk-bridge; do
     grep -qF " ${spec%%=*}@" <<<"$OMP_PLUGINS" || omp plugin install "${spec#*=}" || echo "omp plugin ${spec#*=} failed; skipped" >&2
   done
