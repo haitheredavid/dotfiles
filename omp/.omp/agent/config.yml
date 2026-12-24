@@ -1,5 +1,5 @@
 modelRoles:
-  default: claude-bridge/claude-opus-5-5:medium
+  default: claude-bridge/claude-sonnet-5-6:medium
   plan: claude-bridge/claude-opus-5-5:high
   review: claude-bridge/claude-opus-5-5:high
 retry:
